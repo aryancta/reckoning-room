@@ -1,0 +1,41 @@
+{
+  "video_script": [
+    {"goto": "/", "wait_ms": 2500, "caption": "The room: paste an idea, convene a panel of AI users"},
+    {"click": "button:has-text('Try an example')", "wait_ms": 1200, "caption": "Or start from an example"},
+    {"fill": "textarea#idea", "value": "A tool that turns messy meeting notes into a shareable recap with action items assigned to the right person.", "wait_ms": 700},
+    {"fill": "input#audience", "value": "Remote product teams drowning in meetings", "wait_ms": 600},
+    {"click": "button:has-text('Skeptics')", "wait_ms": 900, "caption": "Tune the panel toward skeptics"},
+    {"click": "button:has-text('Convene the panel')", "wait_ms": 4200, "caption": "The panel assembles, persona by persona"},
+    {"scroll": 520, "wait_ms": 2500, "caption": "Each AI user reacts in character with a willingness score"},
+    {"scroll": 560, "wait_ms": 2200},
+    {"scroll": 520, "wait_ms": 2600, "caption": "One verdict: build, refine, or rethink, plus the risks"},
+    {"click": "button:has-text('Share verdict')", "wait_ms": 1800, "caption": "Share the verdict card"},
+    {"click": "button:has-text('Copy summary')", "wait_ms": 1400, "caption": "Copy a clean summary to post"}
+  ],
+  "screenshot_shots": [
+    {"path": "/", "description": "The room with a seeded panel and verdict already populated on first load", "wait_ms": 2500},
+    {"path": "/about", "description": "How it works, the reasoning-basis tags, and the research backing", "wait_ms": 1800},
+    {"path": "/settings", "description": "API key settings panel with Gemini and optional Claude keys", "wait_ms": 1500}
+  ],
+  "submission": {
+    "inspiration": "We kept watching people, ourselves included, pour a weekend into an idea before ever checking whether anyone wanted it. The slowest, most-skipped step in shipping is validating against real users, so we built the gut-check we always wished we had. World Product Day is about shipping fast with AI but keeping the feedback loop alive, and that is exactly the gap we wanted to close before the first screen gets built.",
+    "what_it_does": "You paste a product idea in plain language and optionally name a target audience. Reckoning Room convenes a panel of five distinct AI users who each react in character: what they love, where they get confused, the one objection that would stop them paying, and a willingness-to-use score. It then synthesizes a build, refine, or rethink verdict, the three riskiest assumptions the idea depends on, and one concrete test to run with real people next. It is for PMs, indie founders, and designers who want a fast, structured red-team before committing build time.",
+    "how_we_built_it": "It is a single-page Next.js 14 app with TypeScript and Tailwind, on a hand-built shadcn-style component layer so there is no heavy runtime. One Node API route fans out a parallel Gemini 2.5 Flash call per persona, each pinned to a distinct archetype, then runs a single synthesis call on Claude Sonnet when a key is present or Gemini otherwise. Keys live in localStorage and are passed as request headers, and the whole thing degrades to a seeded, idea-aware demo panel when no key is set.",
+    "challenges": "The hardest problem was stopping the panel from sounding like five copies of the same agreeable AI. We solved it by pinning each persona to a separate archetype and stance and forcing at least one hard dealbreaker per voice. The second was keeping a live demo unbreakable: parallel calls plus a graceful fallback to a tailored demo panel means a bad key or a rate limit never shows a broken screen.",
+    "accomplishments": "We are proud that the honesty is the product, not a disclaimer. Every persona claim carries a reasoning-basis tag so you can tell a stated need from a demographic guess, and the output is assumptions to validate, never a fake success score. The reveal is genuinely fun too: personas walk in one by one like a focus group, which lands the wow in seconds.",
+    "what_we_learned": "Synthetic users are sharp at surfacing objections and comprehension gaps and weak as success predictors, so the right move was to constrain them hard and frame everything as a red-team. We also learned how much craft a no-login, instant-value flow takes: most of the work was prompt design and graceful fallbacks, not backend plumbing.",
+    "whats_next": "Persona memory so you can rerun a refined idea against the same panel and see what changed. Letting users save and compare verdicts across iterations. A deeper panel-tuning step with custom demographics. Exportable test plans for the suggested next experiment. And wiring the shipped product into Novus so the loop closes end to end: validate before build, then measure after ship.",
+    "built_with": [
+      "next.js-14",
+      "typescript",
+      "tailwindcss",
+      "react",
+      "google-gemini-2.5-flash",
+      "anthropic-claude-sonnet",
+      "lucide-react",
+      "docker",
+      "vercel"
+    ],
+    "category_hint": "AI product validation and synthetic user research"
+  }
+}
