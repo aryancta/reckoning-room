@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1411" />
+      <stop offset="1" stop-color="#0f0c0a" />
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+      <path d="M0 0L7 3L0 6Z" fill="#d2480f" />
+    </marker>
+  </defs>
+  <rect width="960" height="420" rx="18" fill="url(#bg)" />
+  <text x="40" y="52" fill="#f4ece6" font-size="22" font-weight="700">Reckoning Room - request flow</text>
+  <text x="40" y="78" fill="#a8978c" font-size="14">Paste idea, fan out persona calls in parallel, synthesize one verdict.</text>
+
+  <!-- Browser -->
+  <rect x="40" y="120" width="200" height="160" rx="12" fill="#221a16" stroke="#3a2c24" />
+  <text x="60" y="152" fill="#f4ece6" font-size="15" font-weight="600">Next.js client</text>
+  <text x="60" y="178" fill="#a8978c" font-size="12">Idea + audience + lens</text>
+  <text x="60" y="200" fill="#a8978c" font-size="12">Keys from localStorage</text>
+  <text x="60" y="222" fill="#a8978c" font-size="12">Theatrical reveal of</text>
+  <text x="60" y="240" fill="#a8978c" font-size="12">personas, then verdict</text>
+
+  <!-- API route -->
+  <rect x="320" y="120" width="220" height="160" rx="12" fill="#221a16" stroke="#3a2c24" />
+  <text x="340" y="152" fill="#f4ece6" font-size="15" font-weight="600">/api/convene</text>
+  <text x="340" y="178" fill="#a8978c" font-size="12">Reads x-user-*-key headers</text>
+  <text x="340" y="200" fill="#a8978c" font-size="12">No key -&gt; seeded demo panel</text>
+  <text x="340" y="222" fill="#a8978c" font-size="12">Validates input</text>
+  <text x="340" y="244" fill="#a8978c" font-size="12">Graceful fallback on errors</text>
+
+  <!-- Models -->
+  <rect x="640" y="96" width="280" height="92" rx="12" fill="#2a1c10" stroke="#5a3a18" />
+  <text x="660" y="128" fill="#f4ece6" font-size="15" font-weight="600">Gemini 2.5 Flash (x5)</text>
+  <text x="660" y="152" fill="#a8978c" font-size="12">Parallel persona generation,</text>
+  <text x="660" y="170" fill="#a8978c" font-size="12">one distinct archetype each</text>
+
+  <rect x="640" y="212" width="280" height="92" rx="12" fill="#10221c" stroke="#1d5a45" />
+  <text x="660" y="244" fill="#f4ece6" font-size="15" font-weight="600">Claude Sonnet or Gemini</text>
+  <text x="660" y="268" fill="#a8978c" font-size="12">Single synthesis call:</text>
+  <text x="660" y="286" fill="#a8978c" font-size="12">verdict + 3 risks + next test</text>
+
+  <line x1="240" y1="200" x2="318" y2="200" stroke="#d2480f" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="540" y1="170" x2="638" y2="142" stroke="#d2480f" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="540" y1="230" x2="638" y2="258" stroke="#d2480f" stroke-width="2" marker-end="url(#arrow)" />
+
+  <text x="40" y="360" fill="#a8978c" font-size="13">Every persona claim is tagged with a reasoning basis. The output is a red-team of assumptions, not a success prediction.</text>
+</svg>
