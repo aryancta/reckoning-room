@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+      Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+      "Times New Roman", serif;
+
+    --background: 30 20% 97%;
+    --foreground: 24 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 30% 12%;
+
+    --primary: 18 80% 48%;
+    --primary-foreground: 30 40% 98%;
+
+    --secondary: 28 30% 92%;
+    --secondary-foreground: 24 30% 18%;
+
+    --muted: 28 24% 93%;
+    --muted-foreground: 24 12% 40%;
+
+    --accent: 36 90% 52%;
+    --accent-foreground: 24 40% 12%;
+
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 28 20% 86%;
+    --input: 28 20% 86%;
+    --ring: 18 80% 48%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 24 18% 8%;
+    --foreground: 30 25% 94%;
+
+    --card: 24 16% 11%;
+    --card-foreground: 30 25% 94%;
+
+    --primary: 22 90% 56%;
+    --primary-foreground: 24 30% 8%;
+
+    --secondary: 24 12% 18%;
+    --secondary-foreground: 30 20% 92%;
+
+    --muted: 24 12% 16%;
+    --muted-foreground: 28 12% 62%;
+
+    --accent: 38 92% 58%;
+    --accent-foreground: 24 30% 10%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 24 12% 20%;
+    --input: 24 12% 22%;
+    --ring: 22 90% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  .room-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      hsl(var(--border)) 1px,
+      transparent 0
+    );
+    background-size: 28px 28px;
+  }
+  .glow-ring {
+    box-shadow: 0 0 0 1px hsl(var(--border)),
+      0 18px 48px -18px hsl(var(--primary) / 0.45);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    hsl(var(--foreground) / 0.06),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
